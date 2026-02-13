@@ -190,12 +190,14 @@ h4 {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent-danger);
+  background: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink);
   animation: pulse 2s infinite;
 }
 
 .status-indicator.connected {
-  background: var(--accent-success);
+  background: var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green), 0 0 20px rgba(0, 255, 136, 0.5);
 }
 
 @keyframes pulse {
@@ -586,6 +588,42 @@ h4 {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gradient-secondary);
   box-shadow: 0 0 15px rgba(181, 55, 242, 0.7);
+}
+
+/* ========== Trademark Footer ========== */
+.trademark-footer {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 999;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--glow-cyan);
+  opacity: 0.7;
+  transition: opacity var(--transition-normal);
+}
+
+.trademark-footer:hover {
+  opacity: 1;
+}
+
+.trademark-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.trademark-name {
+  color: var(--neon-cyan);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* ========== Utility Classes ========== */
