@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time System Health Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>⚡ Real-Time System Health Monitor</h1>
+        <p>Live monitoring of system resources and performance</p>
+        <div class="connection-status">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="statusText">Connecting...</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- System Overview Cards -->
+        <div class="metrics-grid">
+            <!-- CPU Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🖥️ CPU Usage</h3>
+                </div>
+                <div class="metric-value" id="cpuValue">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="cpuProgress" style="width: 0%"></div>
+                </div>
+                <div class="metric-detail">
+                    <span>Cores:</span>
+                    <span id="cpuCores">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Threads:</span>
+                    <span id="cpuThreads">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Frequency:</span>
+                    <span id="cpuFreq">-</span>
+                </div>
+            </div>
+
+            <!-- Memory Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">💾 Memory Usage</h3>
+                </div>
+                <div class="metric-value" id="memoryValue">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="memoryProgress" style="width: 0%"></div>
+                </div>
+                <div class="metric-detail">
+                    <span>Used:</span>
+                    <span id="memoryUsed">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Total:</span>
+                    <span id="memoryTotal">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Available:</span>
+                    <span id="memoryAvailable">-</span>
+                </div>
+            </div>
+
+            <!-- Network Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🌐 Network Activity</h3>
+                </div>
+                <div class="metric-detail">
+                    <span>⬆️ Upload:</span>
+                    <span id="networkUpload">0 KB/s</span>
+                </div>
+                <div class="metric-detail">
+                    <span>⬇️ Download:</span>
+                    <span id="networkDownload">0 KB/s</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Total Sent:</span>
+                    <span id="networkSent">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Total Received:</span>
+                    <span id="networkReceived">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="metrics-grid">
+            <!-- CPU Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">CPU History</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Memory Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Memory History</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Network Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Network History</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="networkChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disk Usage Section -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">💿 Disk Usage</h3>
+            </div>
+            <div id="diskInfo"></div>
+        </div>
+
+        <!-- Top Processes Section -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">⚙️ Top Processes</h3>
+            </div>
+            <table class="process-table">
+                <thead>
+                    <tr>
+                        <th>PID</th>
+                        <th>Name</th>
+                        <th>CPU %</th>
+                        <th>Memory %</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="processTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- System Info Section -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ℹ️ System Information</h3>
+            </div>
+            <div id="systemInfo">
+                <div class="metric-detail">
+                    <span>Platform:</span>
+                    <span id="sysPlatform">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Hostname:</span>
+                    <span id="sysHostname">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Processor:</span>
+                    <span id="sysProcessor">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Architecture:</span>
+                    <span id="sysArchitecture">-</span>
+                </div>
+                <div class="metric-detail">
+                    <span>Uptime:</span>
+                    <span id="sysUptime">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts Container -->
+    <div class="alerts-container" id="alertsContainer"></div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
